@@ -1,4 +1,5 @@
 using System.Text;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -8,6 +9,7 @@ using Pharmacy.Domain.Interfaces;
 using Pharmacy.Infrastructure.Data;
 using Pharmacy.Infrastructure.Repositories;
 using Pharmacy.Infrastructure.Services;
+using Pharmacy.Presentation.Middleware;
 using Serilog;
 using StackExchange.Redis;
 
@@ -112,8 +114,8 @@ using (var scope = app.Services.CreateScope())
         if (!context.Roles.Any())
         {
             context.Roles.AddRange(
-                new Domain.Entities.Role { Name = "Admin", Description = "Administrator role", CreatedAt = DateTime.UtcNow },
-                new Domain.Entities.Role { Name = "User", Description = "Regular user role", CreatedAt = DateTime.UtcNow }
+                new Pharmacy.Domain.Entities.Role { Name = "Admin", Description = "Administrator role", CreatedAt = DateTime.UtcNow },
+                new Pharmacy.Domain.Entities.Role { Name = "User", Description = "Regular user role", CreatedAt = DateTime.UtcNow }
             );
             context.SaveChanges();
         }
